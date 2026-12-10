@@ -32,7 +32,7 @@ const NAV = [
   ['/contact/', 'Free Estimate'],
 ];
 
-const mark = `<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="5" fill="#0f2238"/><path d="M11 10h10a5 5 0 0 1 3 9 5.5 5.5 0 0 1-3 10H11z" fill="none" stroke="#e0a526" stroke-width="3" stroke-linejoin="round"/><path d="M11 19.5h10" stroke="#e0a526" stroke-width="3"/></svg>`;
+const mark = `<svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><rect width="64" height="28"/><rect y="36" width="40" height="28"/><rect x="48" y="36" width="16" height="28"/></svg>`;
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -61,7 +61,7 @@ function layout({ path, title, description, body, schema = true, noindex = false
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
-<meta name="theme-color" content="#0f2238">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${CONFIG.name}">
 <meta property="og:title" content="${esc(title)}">
@@ -69,6 +69,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:url" content="${canonical}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 ${schema ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 </head>
@@ -76,10 +78,10 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` :
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="logo" href="/" aria-label="${CONFIG.name}, home">${mark}<span class="logo-text"><strong>Block Development Group</strong><small>${CONFIG.tagline}</small></span></a>
+    <a class="logo" href="/" aria-label="${CONFIG.name}, home">${mark}<span class="logo-text"><strong>Block</strong><small>Development Group</small></span></a>
     <nav class="nav" id="nav" aria-label="Main">${nav}</nav>
     <a class="hdr-phone" href="${telHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>${phoneShort}</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
 <main id="main">
@@ -119,7 +121,7 @@ const cta = (headline = 'Get your free parking lot inspection.', text = "We'll w
   <div class="wrap center">
     <h2>${headline}</h2>
     <p>${text}</p>
-    <a class="btn btn-gold" href="/contact/#estimate-form">${btn}</a>
+    <a class="btn btn-light" href="/contact/#estimate-form">${btn} <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </section>`;
 
@@ -135,9 +137,9 @@ pages.push({
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">Veteran-Owned &amp; Operated</p>
-    <h1>Commercial Parking Lot Maintenance — Shreveport &amp; Bossier City</h1>
+    <h1 class="display">Commercial Parking Lot Maintenance — Shreveport &amp; Bossier City</h1>
     <p class="lead">Crack sealing, sealcoating, and line striping. Protect your asphalt before you're replacing it.</p>
-    <a class="btn btn-gold" href="/contact/#estimate-form">Request a Free Inspection</a>
+    <a class="btn btn-light" href="/contact/#estimate-form">Request a Free Inspection <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -152,19 +154,23 @@ pages.push({
 
 <section class="section">
   <div class="wrap">
+    <p class="eyebrow">Services</p>
     <h2 class="sec-title">What we do</h2>
     <div class="cards">
       <article class="card">
+        <p class="meta">01 · Pavement</p>
         <h3>Pavement Maintenance</h3>
         <p>Crack sealing, sealcoating, line striping, and pothole repair</p>
         <a class="more" href="/services/#pavement">Learn more →</a>
       </article>
       <article class="card">
+        <p class="meta">02 · Cleanup</p>
         <h3>Property Cleanup</h3>
         <p>Lot sweeping, debris removal, pressure washing, post-storm cleanup</p>
         <a class="more" href="/services/#cleanup">Learn more →</a>
       </article>
       <article class="card">
+        <p class="meta">03 · Exterior</p>
         <h3>Exterior Maintenance</h3>
         <p>Dumpster pads, drainage clearing, minor concrete repair</p>
         <a class="more" href="/services/#exterior">Learn more →</a>
@@ -182,6 +188,7 @@ pages.push({
 
 <section class="section">
   <div class="wrap">
+    <p class="eyebrow">Clients</p>
     <h2 class="sec-title">Who we serve</h2>
     <ul class="serve">
       <li>Strip malls</li><li>Office parks</li><li>Industrial facilities</li><li>Apartment complexes</li><li>Churches</li><li>Storage facilities</li><li>HOAs</li>
@@ -298,7 +305,7 @@ pages.push({
     <label>Email Address<input name="email" type="email" autocomplete="email" required></label>
     <label>Additional Notes <span class="opt">(optional)</span><textarea name="notes" rows="4"></textarea></label>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <button class="btn btn-gold" type="submit">Request My Free Estimate</button>
+    <button class="btn" type="submit">Request My Free Estimate</button>
     <p class="form-msg" role="status" aria-live="polite"></p>
   </form>
 </div></section>`,
@@ -308,7 +315,7 @@ pages.push({
   path: '/404.html', file: '404.html', schema: false, noindex: true,
   title: 'Page Not Found | Block Development Group',
   description: 'Page not found.',
-  body: `<section class="page-head"><div class="wrap center"><h1>Page not found</h1><p class="lead">That page doesn't exist.</p><a class="btn btn-gold" href="/">Back to Home</a></div></section>`,
+  body: `<section class="page-head"><div class="wrap center"><h1>Page not found</h1><p class="lead">That page doesn't exist.</p><a class="btn" href="/">Back to Home</a></div></section>`,
 });
 
 // ---------- WRITE ----------
