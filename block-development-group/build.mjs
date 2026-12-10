@@ -13,9 +13,9 @@ const CONFIG = {
   name: 'Block Development Group',
   tagline: 'Excellence is our niche',
   url: 'https://blockdevelopmentgroup.com',
-  phoneDisplay: '[PHONE PLACEHOLDER]', // e.g. '(318) 555-0123'
-  phoneTel: '',                         // e.g. '+13185550123'
-  email: '[EMAIL PLACEHOLDER]',         // e.g. 'info@blockdevelopmentgroup.com'
+  phoneDisplay: '(443) 365-8539', // e.g. '(318) 555-0123'
+  phoneTel: '+14433658539',                         // e.g. '+13185550123'
+  email: 'nico@blockdevelopmentgroup.com',         // e.g. 'info@blockdevelopmentgroup.com'
   formspree: '',                        // e.g. 'https://formspree.io/f/xxxxxxx'. Empty = mailto fallback.
 };
 // ----------------------------
