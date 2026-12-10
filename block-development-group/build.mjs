@@ -1,11 +1,12 @@
 // Block Development Group: static site generator. Run: node build.mjs  ->  site/
 // Edit the CONFIG block, rebuild, deploy the site/ folder to any static host.
 import { mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const OUT = join(ROOT, 'site');
+const outArg = process.argv.find(a => a.startsWith('--out='));
+const OUT = outArg ? resolve(process.cwd(), outArg.slice(6)) : join(ROOT, 'site');
 
 // ---------- CONFIG ----------
 const CONFIG = {
@@ -330,6 +331,6 @@ for (const p of pages) {
 const indexable = pages.filter(p => !p.noindex && p.file !== '404.html');
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${CONFIG.url}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${CONFIG.url}/sitemap.xml\n`);
-console.log(`Built ${pages.length} pages -> site/`);
+console.log(`Built ${pages.length} pages -> ${OUT}`);
 if (!phoneReady || !emailReady || (!CONFIG.formspree && !emailReady))
   console.warn('WARNING: phone/email/form placeholders are still set in build.mjs CONFIG.');

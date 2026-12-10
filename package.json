@@ -5,8 +5,11 @@
   "type": "module",
   "description": "Marketing site for Block & Hewston Property Services (Shreveport, LA)",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "node block-development-group/build.mjs --out=out",
+    "build:hewston": "node build.mjs",
     "dev": "node build.mjs && node tools/serve.mjs"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  }
 }
