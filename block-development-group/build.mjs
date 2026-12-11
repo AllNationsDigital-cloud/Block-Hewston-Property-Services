@@ -90,7 +90,7 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` :
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="logo" href="/" aria-label="${CONFIG.name}, ${CONFIG.tagline}, home">${mark}<span class="logo-text"><strong>Block</strong><small class="l2">Development Group</small><small class="l3">${CONFIG.tagline}</small></span></a>
+    <a class="logo" href="/" aria-label="${CONFIG.name}, home">${mark}<span class="logo-text"><strong>Block</strong><small class="l2">Development Group</small></span></a>
     <nav class="nav" id="nav" aria-label="Main">${nav}</nav>
     <a class="hdr-phone" href="${telHref}" aria-label="Call ${CONFIG.phoneDisplay}">${phoneIcon}<span class="num">${CONFIG.phoneDisplay}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -174,7 +174,7 @@ pages.push({
   body: `
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow">${CONFIG.tagline} · Shreveport–Bossier City</p>
+    <p class="hero-tagline">${CONFIG.tagline}</p>
     <h1 class="display">Your property's exterior, handled all year.</h1>
     <p class="lead">We keep your property's exterior clean, safe and presentable all year, on a schedule, so you never have to think about it.</p>
     <div class="btns">
