@@ -202,3 +202,16 @@ figure{margin:0}
 /* hero photo */
 .hero{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.85) 100%),url(/img/hero.jpg) center 35%/cover no-repeat,#000}
 @media(max-width:700px){.hero{background-position:center,62% center,center}}
+
+/* commercial copy additions */
+.steps-2{grid-template-columns:1fr}
+@media(min-width:760px){.steps-2{grid-template-columns:1fr 1fr;gap:48px}}
+.steps-2 .step p{font-size:20px}
+.plan-lead{margin:20px 0 40px}
+.plan-note{margin:32px 0 0;font-size:20px;max-width:40em}
+.checks.dark li{border-color:#ffffff40}
+.checks.dark li:last-child{border-color:#ffffff40}
+.checks.dark .t{color:#fff}
+.checks.dark .d{color:var(--g300)}
+.roi .checks.dark{margin:0}
+.section.roi .split>div h2{margin-bottom:0}

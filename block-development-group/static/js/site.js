@@ -12,7 +12,7 @@
   var form = document.getElementById('estimate-form');
   if (!form) return;
   var msg = form.querySelector('.form-msg');
-  var thanks = 'Thanks. Nico will call you within one business day to set a time. Need it sooner? Call ' + form.dataset.phone + '.';
+  var thanks = 'Thanks. Nico will call you within one business day. Need it sooner? Call ' + form.dataset.phone + '.';
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();

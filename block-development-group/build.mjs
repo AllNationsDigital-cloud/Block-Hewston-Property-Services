@@ -25,7 +25,7 @@ const mailHref = `mailto:${CONFIG.email}`;
 const WALK = '/contact/';
 
 const NAV = [
-  ['/packages/', 'Packages'],
+  ['/services/', 'Services'],
   ['/about/', 'About'],
   ['/contact/', 'Free Walkthrough'],
 ];
@@ -47,8 +47,8 @@ function layout({ path, title, description, body, head = '', schema = true, noin
     email: CONFIG.email,
     address: { '@type': 'PostalAddress', addressLocality: 'Shreveport', addressRegion: 'LA', addressCountry: 'US' },
     areaServed: ['Shreveport', 'Bossier City', 'Haughton', 'Benton', 'Stonewall', 'Greenwood'].map(n => ({ '@type': 'Place', name: n })),
-    description: 'Fixed-price cosmetic renovations for real estate investors in Shreveport–Bossier City, Louisiana: paint, flooring, fixtures and curb appeal.',
-    makesOffer: ['Rent-ready renovation', 'Refresh renovation', 'Curb appeal'].map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })),
+    description: 'Exterior value-add projects and ongoing maintenance for commercial investment properties in Shreveport–Bossier City, Louisiana.',
+    makesOffer: ['Commercial property maintenance', 'Parking lot crack sealing', 'Pothole repair', 'Parking lot striping', 'Pressure washing', 'Landscape cleanup', 'Graffiti removal'].map(n => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })),
   };
   return `<!DOCTYPE html>
 <html lang="en">
@@ -101,7 +101,7 @@ ${body}
     </div>
     <div>
       <p class="foot-h">Service Area</p>
-      <p>Shreveport–Bossier City, Louisiana.</p>
+      <p>Shreveport, Bossier City, Haughton, Benton, Stonewall, Greenwood and nearby.</p>
     </div>
     <div>
       <p class="foot-h">Navigate</p>
@@ -117,8 +117,8 @@ ${body}
 }
 
 const cta = (
-  headline = 'Book a free walkthrough',
-  text = "We'll walk the property with you or your property manager and send a written scope and fixed price within 48 hours.",
+  headline = 'Book a free property walkthrough',
+  text = "Tell us about the property. We'll walk it, then send a written scope and quote for the project, a maintenance plan, or both.",
 ) => `
 <section class="cta">
   <div class="wrap">
@@ -137,106 +137,101 @@ const pages = [];
 pages.push({
   path: '/', file: 'index.html',
   head: '<link rel="preload" as="image" href="/img/hero.jpg" fetchpriority="high">',
-  title: 'Rental Renovations Shreveport | Block Development Group',
-  description: 'Fixed-price rent-ready renovations for Shreveport–Bossier investors: paint, flooring, fixtures and curb appeal in about a week.',
+  title: 'Commercial Property Maintenance Shreveport | BDG',
+  description: 'Exterior value-add projects and ongoing maintenance for commercial properties in Shreveport–Bossier City. Get it pretty, keep it pretty.',
   body: `
 <section class="hero">
   <div class="wrap">
-    <h1 class="display">Rent-ready renovations for Shreveport investors.</h1>
-    <p class="lead">Fixed-price paint, flooring, fixtures and curb appeal, done in about a week, so your property rents faster and for more.</p>
+    <h1 class="display">Get it pretty. Keep it pretty.</h1>
+    <p class="lead">Exterior value-add and ongoing maintenance for commercial investment properties in Shreveport–Bossier City.</p>
     <div class="btns">
       <a class="btn btn-light" href="${WALK}">Book a Free Walkthrough ${arrow}</a>
-      <a class="btn btn-ghost" href="/packages/">See Packages</a>
+      <a class="btn btn-ghost" href="/services/">See Services</a>
     </div>
   </div>
 </section>
 
 <section class="section"><div class="wrap split">
   <div>
-    <h2>Every empty day costs you rent</h2>
-    <p class="lead">A vacant rental earns nothing. We turn units fast, at a price you know before we start, with the same finishes every time so your properties stay consistent and easy to maintain.</p>
+    <h2>Curb appeal is part of the investment</h2>
   </div>
-  ${detailList([
-    ['Fixed price', 'You get one number for the package, in writing, before work starts.'],
-    ['About a week', 'Most rent-ready jobs on a 2-bedroom are done in about 7 days.'],
-    ['Same finishes every time', 'One paint color system, one flooring line, one fixture set. Touch-ups are easy and every unit looks like it belongs to the same owner.'],
-    ['The owner shows up', 'No sales rep. Nico walks the property, writes the scope and does the work.'],
-  ])}
+  <p class="lead">Tenants and customers judge a property before they walk in the door. Cracked asphalt, faded stripes, weeds and stained sidewalks cost you leases and rent. We fix what the last owner let slide, then keep it from sliding again.</p>
 </div></section>
 
 <section class="section alt">
   <div class="wrap">
-    <h2 class="sec-title">Packages</h2>
-    <div class="cards">
-      <article class="card"><p class="meta">01</p><h3>Rent-ready</h3><p>Patch, paint, blinds, cover plates, locks, smoke detectors, trash-out, move-in clean</p></article>
-      <article class="card"><p class="meta">02</p><h3>Refresh</h3><p>Rent-ready plus LVP flooring, cabinet paint and hardware, new light fixtures, bath refresh</p></article>
-      <article class="card"><p class="meta">03</p><h3>Curb appeal</h3><p>Exterior trim paint, front door, house numbers and mailbox, landscape cleanup and mulch, pressure washing</p></article>
+    <h2 class="sec-title">Two steps, one company</h2>
+    <div class="steps steps-2">
+      <div class="step"><p class="meta">01</p><h3>Get it pretty</h3><p>Right after you buy, we bring the exterior up to standard: parking lot repair and striping, landscape cleanup, pressure washing, paint touch-ups, signs and lighting. One written scope, one price.</p></div>
+      <div class="step"><p class="meta">02</p><h3>Keep it pretty</h3><p>Then we take over upkeep on a monthly or quarterly plan, with a photo condition report after every visit, so you see the property without driving to it.</p></div>
     </div>
-    <p class="more-line"><a class="btn" href="/packages/">See What's Included ${arrow}</a></p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <h2 class="sec-title">How it works</h2>
-    <div class="steps steps-4">
-      <div class="step"><p class="meta">01</p><h3>Free walkthrough</h3><p>We walk the property with you or your property manager.</p></div>
-      <div class="step"><p class="meta">02</p><h3>Written scope and price within 48 hours</h3><p>One package price, plus anything extra listed line by line.</p></div>
-      <div class="step"><p class="meta">03</p><h3>Work starts</h3><p>50% deposit to schedule and buy materials.</p></div>
-      <div class="step"><p class="meta">04</p><h3>Final walkthrough</h3><p>You check the work. Balance is due on completion.</p></div>
-    </div>
+<section class="section"><div class="wrap split">
+  <div>
+    <h2>Who we work for</h2>
   </div>
-</section>
+  <p class="lead">Owners, investors and property managers of strip centers, office and flex buildings, medical offices, industrial sites and small apartment complexes.</p>
+</div></section>
 
 <section class="section roi">
-  <div class="wrap">
-    <p class="eyebrow">First property offer</p>
-    <h2>New to working with us?</h2>
-    <p>Take 10% off your first property. Send us another investor who hires us and you get $500 off your next job.</p>
+  <div class="wrap split">
+    <div><h2>Why owners use BDG</h2></div>
+    <ul class="checks dark">
+      <li><span class="t">The owner shows up</span><span class="d">Nico walks every property and is on every job.</span></li>
+      <li><span class="t">One vendor for the whole exterior</span><span class="d">Parking lot, landscape, cleaning and repairs on one schedule and one invoice.</span></li>
+      <li><span class="t">Work around your tenants</span><span class="d">Evening and weekend scheduling so customers can park and shop.</span></li>
+      <li><span class="t">Proof every visit</span><span class="d">Before-and-after photos and a short report after each service.</span></li>
+    </ul>
   </div>
 </section>
-${cta('Got a unit turning over or a property you just bought?', 'Book a free walkthrough.')}`,
+${cta('Just bought a property, or tired of chasing three different vendors?', 'Book a free walkthrough.')}`,
 });
 
-// ---------- PACKAGES ----------
+// ---------- SERVICES ----------
 pages.push({
-  path: '/packages/', file: 'packages/index.html',
-  title: 'Rent-Ready & Refresh Packages | Shreveport Investors',
-  description: 'Rent-ready, Refresh with LVP flooring and fixtures, and Curb appeal. Every property gets its own written quote.',
+  path: '/services/', file: 'services/index.html',
+  title: 'Parking Lot, Landscape & Exterior Services | BDG',
+  description: 'Crack sealing, striping, landscape cleanup, pressure washing and monthly maintenance plans for commercial properties.',
   body: `
 <section class="page-head"><div class="wrap">
-  <h1>Fixed-price packages for rental and resale properties</h1>
-  <p class="lead">Pick a package, add what the property needs, and get one price in writing before we start. Every property is different, so every quote is written for your property after the walkthrough.</p>
+  <h1>Exterior value-add and maintenance for commercial properties</h1>
+  <p class="lead">Every property is different. We walk it with you, then send a written scope and quote for the project, the maintenance plan, or both.</p>
 </div></section>
 
-<section class="section" id="rent-ready"><div class="wrap split">
+<section class="section" id="get-it-pretty"><div class="wrap split">
   <div>
-    <h2>Rent-ready</h2>
-    <p class="lead">For turnovers and fresh acquisitions in livable condition. About 7 days.</p>
+    <p class="eyebrow">Step 01</p>
+    <h2>Get it pretty: value-add projects</h2>
+    <p class="lead">For new acquisitions, lease-up pushes, or properties that have been let go.</p>
   </div>
-  ${list(['Drywall patch, sand and caulk', 'Full interior repaint, walls and trim, in our standard rental colors', 'Interior doors and frames painted', 'New outlet and switch cover plates', 'New 2-inch faux wood blinds', 'Exterior door locksets replaced or rekeyed', 'Smoke detectors replaced', 'Trash-out and haul-off', 'Move-in deep clean'])}
+  ${detailList([
+    ['Parking lot', 'Crack sealing, pothole repair, restriping, ADA stalls, curb and fire lane paint'],
+    ['Landscape', 'Overgrowth removal, bed cleanup, fresh mulch, plantings, edging'],
+    ['Cleaning', 'Pressure washing storefronts, sidewalks, dumpster pads and building faces'],
+    ['Exterior touch-ups', 'Trim, bollards, railings and curb paint; dumpster enclosure repair'],
+    ['Signs and lighting', 'Sign cleanup and replacement; lighting repairs by a licensed electrician'],
+    ['Graffiti and debris', 'Removal and haul-off'],
+  ])}
 </div></section>
 
-<section class="section alt" id="refresh"><div class="wrap split">
-  <div>
-    <h2>Refresh</h2>
-    <p class="lead">Everything in Rent-ready, plus the updates that move rent and appraisal. About 2 weeks.</p>
+<section class="section alt" id="keep-it-pretty"><div class="wrap">
+  <p class="eyebrow">Step 02</p>
+  <h2>Keep it pretty: maintenance plans</h2>
+  <p class="lead plan-lead">Scheduled upkeep after the project, or on any property that just needs consistent care.</p>
+  <div class="cards">
+    <article class="card"><p class="meta">Monthly</p><h3>Essential</h3><p>Lot sweep and litter pickup, weed control, trash enclosure cleanup, graffiti and flyer removal, photo report</p></article>
+    <article class="card"><p class="meta">Monthly, plus quarterly service</p><h3>Standard</h3><p>Everything in Essential, plus landscape upkeep and quarterly pressure washing of storefronts and walks</p></article>
+    <article class="card"><p class="meta">Twice monthly, plus quarterly service</p><h3>Premium</h3><p>Everything in Standard, plus quarterly condition report with a ranked repair list and budget estimates for the coming year</p></article>
   </div>
-  ${list(['Carpet removed, LVP flooring in the main living areas', 'Kitchen cabinets painted, with new pulls and hinges', 'New light fixtures, installed by a licensed electrician', 'Bath refresh: mirror, towel bar, accessories, recaulk'])}
+  <p class="plan-note">Plan customers get priority scheduling and plan rates on repairs like crack sealing and restriping.</p>
 </div></section>
 
-<section class="section" id="curb-appeal"><div class="wrap split">
-  <div>
-    <h2>Curb appeal</h2>
-    <p class="lead">The first thing renters and buyers see. 2–3 days, and it pairs with either package.</p>
-  </div>
-  ${list(['Exterior trim and fascia paint', 'Front door painted, new handle set', 'New house numbers and mailbox', 'Landscape cleanup, trimming and fresh mulch', 'Driveway, walks and siding pressure washed'])}
-</div></section>
-
-<section class="section alt"><div class="wrap">
-  <div class="graybox white">
-    <h2>What's not included</h2>
-    <p>Structural repairs, roofing, plumbing, HVAC and new electrical work. If we find rot, leaks, mold or wiring problems during the job, we stop, photograph it and price it separately before going further. Plumbing and electrical go to licensed trades.</p>
+<section class="section"><div class="wrap">
+  <div class="graybox">
+    <h2>What we don't do</h2>
+    <p>Roofing, HVAC, plumbing, structural repairs and full parking lot repaving. We'll point you to someone who does.</p>
     <a class="btn" href="${WALK}">Book a Free Walkthrough ${arrow}</a>
   </div>
 </div></section>`,
@@ -246,16 +241,15 @@ pages.push({
 pages.push({
   path: '/about/', file: 'about/index.html',
   title: 'About Block Development Group | Shreveport–Bossier',
-  description: 'Owner-run renovation company for real estate investors in Shreveport and Bossier City. Standard scopes, fixed prices.',
+  description: 'Owner-run exterior maintenance company for commercial investors and property managers in Shreveport and Bossier City.',
   body: `
-<section class="page-head"><div class="wrap"><h1>Built to make your properties worth more</h1></div></section>
+<section class="page-head"><div class="wrap"><h1>We make commercial properties worth more, and keep them that way.</h1></div></section>
 <section class="section"><div class="wrap narrow prose">
-  <p>Block Development Group renovates rental and resale properties for real estate investors in Shreveport and Bossier City. We focus on the cosmetic work that changes what a property rents or sells for (paint, flooring, fixtures and curb appeal) and we do it at a fixed price on a short schedule.</p>
-  <p>BDG is run by Nico, who walks every property, writes every scope and works on every job. His background is in process improvement: standard scopes, standard materials and a checklist on every unit, so the tenth job looks like the first.</p>
-  <p>We're building Block Development Group the way developers build: one property at a time, measured by what it adds to the owner's bottom line.</p>
-  <p class="note"><strong>Service area:</strong> Shreveport, Bossier City, Haughton, Benton, Stonewall and Greenwood. Farther out for multi-property jobs.</p>
-  <p><a class="btn" href="${WALK}">Book a Free Walkthrough ${arrow}</a></p>
-</div></section>`,
+  <p>Block Development Group improves and maintains the exteriors of commercial investment properties in Shreveport and Bossier City. We work for owners, investors and property managers who know that a clean, well-kept property leases faster and holds its rents.</p>
+  <p>BDG is run by Nico, who walks every property and works every job. His background is in process improvement, so every property gets a written scope, a set schedule and a photo report after every visit. You always know what was done.</p>
+  <p class="note"><strong>Service area:</strong> Shreveport, Bossier City, Haughton, Benton, Stonewall, Greenwood and nearby.</p>
+</div></section>
+${cta()}`,
 });
 
 // ---------- CONTACT ----------
@@ -265,32 +259,37 @@ const formAttrs = CONFIG.formspree
 pages.push({
   path: '/contact/', file: 'contact/index.html',
   title: 'Free Property Walkthrough | Block Development Group',
-  description: 'Book a free walkthrough. Written scope and fixed price within 48 hours for rentals in Shreveport and Bossier City.',
+  description: 'Book a free walkthrough. Written scope and quote for commercial properties in Shreveport and Bossier City.',
   body: `
 <section class="page-head"><div class="wrap">
-  <h1>Book a free walkthrough</h1>
-  <p class="lead">Tell us about the property. We'll walk it with you or your property manager and send a written scope and fixed price within 48 hours.</p>
+  <h1>Book a free property walkthrough</h1>
+  <p class="lead">Tell us about the property. We'll walk it, then send a written scope and quote for the project, a maintenance plan, or both.</p>
 </div></section>
 <section class="section"><div class="wrap narrow">
   <form id="estimate-form" class="form" ${formAttrs} data-formspree="${CONFIG.formspree ? '1' : ''}" data-phone="${CONFIG.phoneDisplay}">
     <label>Name<input name="name" type="text" autocomplete="name" required></label>
+    <label>Company <span class="opt">(optional)</span><input name="company" type="text" autocomplete="organization"></label>
     <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
     <label>Email<input name="email" type="email" autocomplete="email" required></label>
     <label>Property address<input name="address" type="text" autocomplete="street-address" required></label>
     <label>Property type
       <select name="property_type" required>
         <option value="" disabled selected>Select one</option>
-        <option>Single-family</option><option>Duplex</option><option>Small multifamily (3–10 units)</option><option>Other</option>
+        <option>Retail/strip center</option><option>Office/flex</option><option>Medical</option><option>Industrial</option><option>Apartments</option><option>Other</option>
       </select>
     </label>
-    <label>Bedrooms / bathrooms <span class="opt">(optional)</span><input name="bed_bath" type="text"></label>
-    <label>What do you need? <span class="opt">(optional)</span>
-      <select name="need">
+    <label>I'm interested in <span class="opt">(optional)</span>
+      <select name="interest">
         <option value="" selected>Select one</option>
-        <option>Rent-ready</option><option>Refresh</option><option>Curb appeal</option><option>Not sure</option>
+        <option>Value-add project</option><option>Maintenance plan</option><option>Both</option><option>Not sure</option>
       </select>
     </label>
-    <label>When is it vacant? <span class="opt">(optional)</span><input name="vacant_date" type="date"></label>
+    <label>Did you recently buy this property? <span class="opt">(optional)</span>
+      <select name="recent_purchase">
+        <option value="" selected>Select one</option>
+        <option>Yes</option><option>No</option>
+      </select>
+    </label>
     <label>Anything else? <span class="opt">(optional)</span><textarea name="notes" rows="4"></textarea></label>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <button class="btn" type="submit">Request My Walkthrough ${arrow}</button>
@@ -319,5 +318,5 @@ for (const p of pages) {
 const indexable = pages.filter(p => !p.noindex);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map(p => `  <url><loc>${CONFIG.url}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${CONFIG.url}/sitemap.xml\n`);
-writeFileSync(join(OUT, '_redirects'), `# Pages from the previous version of the site\n/services/ /packages/ 301\n/maintenance-plan/ /packages/ 301\n/service-area/ /about/ 301\n`);
+writeFileSync(join(OUT, '_redirects'), `# Pages from the previous version of the site\n/packages/ /services/ 301\n/maintenance-plan/ /services/ 301\n/service-area/ /about/ 301\n`);
 console.log(`Built ${pages.length} pages -> ${OUT}`);
