@@ -18,12 +18,6 @@ const CONFIG = {
   email: 'nico@blockdevelopmentgroup.com',
   formspree: '', // e.g. 'https://formspree.io/f/xxxxxxx'. Empty = opens the visitor's email app (mailto).
 };
-// Before & After gallery. Swap the files in static/img/ (keep the names, or change them here).
-const GALLERY = [
-  { before: 'ba-1-before.svg', after: 'ba-1-after.svg', caption: 'Lot and grounds cleanup' },
-  { before: 'ba-2-before.svg', after: 'ba-2-after.svg', caption: 'Storefront and sidewalk pressure washing' },
-  { before: 'ba-3-before.svg', after: 'ba-3-after.svg', caption: 'Dumpster area cleanup' },
-];
 // ----------------------------
 
 const phoneReady = !!CONFIG.phoneTel;
@@ -245,22 +239,6 @@ pages.push({
     <h2>Want to try us first?</h2>
     <p>Book a single cleanup or property refresh. Same-day service is available for one-time cleanups.</p>
     <a class="btn btn-light" href="${ONETIME_HREF}">Request a Free Estimate ${arrow}</a>
-  </div>
-</section>
-
-<section class="section" id="gallery">
-  <div class="wrap">
-    <p class="eyebrow">Our work</p>
-    <h2 class="sec-title">Before &amp; After</h2>
-    <div class="gallery">
-${GALLERY.map(g => `      <figure class="ba">
-        <div class="ba-pair">
-          <div><img src="/img/${g.before}" alt="Before: ${g.caption}. Placeholder photo." width="800" height="600" loading="lazy"><span class="tag">Before</span></div>
-          <div><img src="/img/${g.after}" alt="After: ${g.caption}. Placeholder photo." width="800" height="600" loading="lazy"><span class="tag tag-after">After</span></div>
-        </div>
-        <figcaption>${g.caption}</figcaption>
-      </figure>`).join('\n')}
-    </div>
   </div>
 </section>
 
