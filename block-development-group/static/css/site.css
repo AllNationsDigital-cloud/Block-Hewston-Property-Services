@@ -264,3 +264,9 @@ html.nav-open{overflow:hidden}
   .logo-text .l2{font-size:7px;letter-spacing:.1em}
   .mobile-bar a{letter-spacing:.05em;font-size:12px}
 }
+/* phones: the sticky bottom bar already has Call, so the header only needs logo + Menu (no overlap) */
+@media(max-width:559px){
+  .hdr-phone{display:none}
+  .menu-btn{margin-left:auto}
+  .logo{flex:0 1 auto}
+}
