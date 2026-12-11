@@ -1,11 +1,16 @@
 (function () {
   var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
   if (btn && nav) {
-    btn.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
+    var setOpen = function (open) {
+      nav.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open);
-    });
-    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+      btn.textContent = open ? 'Close' : 'Menu';
+      document.documentElement.classList.toggle('nav-open', open);
+    };
+    btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    window.matchMedia('(min-width:900px)').addEventListener('change', function (m) { if (m.matches) setOpen(false); });
   }
   var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 

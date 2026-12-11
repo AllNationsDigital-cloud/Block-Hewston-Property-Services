@@ -111,6 +111,7 @@ ${body}
   </div>
   <div class="wrap copy">&copy; <span id="yr">2026</span> ${CONFIG.name}. All rights reserved.</div>
 </footer>
+${path === '/contact/' || noindex ? '' : `<div class="mobile-bar"><a class="mb-call" href="${telHref}">${phoneIcon}Call</a><a class="mb-quote" href="${WALK}">Free Walkthrough</a></div>`}
 <script src="/js/site.js" defer></script>
 </body>
 </html>`;
@@ -269,9 +270,9 @@ pages.push({
   <form id="estimate-form" class="form" ${formAttrs} data-formspree="${CONFIG.formspree ? '1' : ''}" data-phone="${CONFIG.phoneDisplay}">
     <label>Name<input name="name" type="text" autocomplete="name" required></label>
     <label>Company <span class="opt">(optional)</span><input name="company" type="text" autocomplete="organization"></label>
-    <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-    <label>Email<input name="email" type="email" autocomplete="email" required></label>
-    <label>Property address<input name="address" type="text" autocomplete="street-address" required></label>
+    <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    <label>Email<input name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="email" required></label>
+    <label>Property address<input name="address" type="text" autocomplete="street-address" enterkeyhint="next" required></label>
     <label>Property type
       <select name="property_type" required>
         <option value="" disabled selected>Select one</option>

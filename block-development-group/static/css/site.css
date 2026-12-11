@@ -215,3 +215,52 @@ figure{margin:0}
 .checks.dark .d{color:var(--g300)}
 .roi .checks.dark{margin:0}
 .section.roi .split>div h2{margin-bottom:0}
+
+/* mobile improvements */
+html{-webkit-tap-highlight-color:transparent}
+a,button,select{touch-action:manipulation}
+.hero{min-height:min(760px,88svh)}
+.nav{max-height:calc(100svh - var(--mast));overflow-y:auto}
+html.nav-open{overflow:hidden}
+.mobile-bar{display:none}
+@media(max-width:759px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1.6fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#000;border-top:1px solid #ffffff40;padding-bottom:env(safe-area-inset-bottom)}
+  .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;font:700 13px var(--display);font-stretch:115%;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+  .mobile-bar svg{width:18px;height:18px;fill:currentColor}
+  .mobile-bar .mb-quote{background:#fff;color:#000}
+  html.nav-open .mobile-bar{display:none}
+  .btns .btn,.cta .btn,.graybox .btn,.prose .btn{width:100%}
+  .btn{height:60px;padding:0 20px}
+  .section{padding:56px 0}
+  .card{min-height:0;padding:28px 24px}
+  .card .meta{margin-bottom:10px}
+  .page-head{padding:44px 0}
+  .split{gap:24px}
+  .checks li{padding:18px 0}
+  .site-footer a{display:inline-block;padding:10px 0}
+  .site-footer p{margin-bottom:0}
+  .foot-grid{gap:28px}
+  .form{gap:20px}
+  .form input,.form select,.form textarea{padding:16px 14px;min-height:54px}
+  .copy{padding-bottom:28px}
+}
+@media(max-width:380px){
+  .bar{gap:8px}
+  .logo{gap:8px;flex:1 1 auto;min-width:0}
+  .logo-text .l2{letter-spacing:.18em;font-size:7.5px}
+  .logo-text strong{font-size:19px}
+  .hdr-phone,.menu-btn{flex:none}
+  .menu-btn{padding:0 10px}
+  .hero h1{font-size:32px}
+}
+@media(max-width:899px){
+  .logo{min-height:44px}
+  .nav a{min-height:60px;display:flex;align-items:center}
+}
+@media(max-width:899px){.nav.open{min-height:calc(100svh - var(--mast))}}
+@media(max-width:759px){.site-footer a{padding:13px 0}}
+@media(max-width:380px){
+  .logo-text .l2{font-size:7px;letter-spacing:.1em}
+  .mobile-bar a{letter-spacing:.05em;font-size:12px}
+}
