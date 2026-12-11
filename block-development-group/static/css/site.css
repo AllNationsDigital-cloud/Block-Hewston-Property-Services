@@ -199,3 +199,6 @@ figure{margin:0}
 .form-foot a{border-bottom:1px solid currentColor}
 .cards .card p:not(.meta){font-size:19px}
 .page-head .btns .btn-light{margin-top:0}
+/* hero photo */
+.hero{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.85) 100%),url(/img/hero.jpg) center 35%/cover no-repeat,#000}
+@media(max-width:700px){.hero{background-position:center,62% center,center}}

@@ -35,7 +35,7 @@ const phoneIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.
 const arrow = '<span class="arrow" aria-hidden="true">→</span>';
 const esc = s => s.replace(/&amp;/g, '&').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-function layout({ path, title, description, body, schema = true, noindex = false }) {
+function layout({ path, title, description, body, head = '', schema = true, noindex = false }) {
   const canonical = CONFIG.url + path;
   const nav = NAV.map(([h, l]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   const ld = {
@@ -72,6 +72,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preload" href="/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+${head}
 ${schema ? `<script type="application/ld+json">${JSON.stringify(ld)}</script>` : ''}
 </head>
 <body>
@@ -135,6 +136,7 @@ const pages = [];
 // ---------- HOME ----------
 pages.push({
   path: '/', file: 'index.html',
+  head: '<link rel="preload" as="image" href="/img/hero.jpg" fetchpriority="high">',
   title: 'Rental Renovations Shreveport | Block Development Group',
   description: 'Fixed-price rent-ready renovations for Shreveport–Bossier investors: paint, flooring, fixtures and curb appeal in about a week.',
   body: `
